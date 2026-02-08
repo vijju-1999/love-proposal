@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Love ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* floating love symbols */
+.bg-heart {
+    position: fixed;
+    font-size: 20px;
+    opacity: 0.6;
+    animation: float 8s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+
+.container {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    max-width: 420px;
+    z-index: 10;
+}
+
+h1 { color: #ff2e63; }
+h2 { color: #ff4b5c; }
+
+#typeText {
+    font-size: 18px;
+    color: #333;
+    min-height: 90px;
+    margin-bottom: 15px;
+}
+
+button {
+    padding: 12px 28px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#yesBtn {
+    background: #ff4b5c;
+    color: white;
+}
+
+#noBtn {
+    background: #ddd;
+    transition: transform 0.2s ease, background 0.3s;
+}
+</style>
+</head>
+
+<body onclick="playMusic()">
+
+<!-- 🎵 Romantic Background Music -->
+<audio id="bgm" loop>
+    <source src="jaanu_bgm_music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="box">
+    <h1>Hey My Love ❤️</h1>
+
+    <!-- 💬 Typewriter Text -->
+    <div id="typeText"></div>
+
+    <h2>Will you be mine forever? 💍</h2>
+
+    <button id="yesBtn" onclick="sayYes()">YES 💖</button>
+    <button id="noBtn" onmouseover="changeNoText()">NO 😅</button>
+</div>
+
+<script>
+/* 🎵 Play music after first click */
+function playMusic() {
+    const music = document.getElementById("bgm");
+    if (music.paused) {
+        music.play();
+    }
+}
+
+/* 💬 Typewriter effect */
+const text = "Every moment with you feels magical 💕\nYou are my smile, my strength, my forever 🌸";
+let index = 0;
+
+function typeWriter() {
+    if (index < text.length) {
+        document.getElementById("typeText").innerHTML += 
+            text.charAt(index) === "\n" ? "<br>" : text.charAt(index);
+        index++;
+        setTimeout(typeWriter, 50);
+    }
+}
+typeWriter();
+
+/* 😅 NO button emotional messages */
+const noMessages = [
+    "Please no 😢",
+    "Sorry 🥺",
+    "It's my mistake 💔",
+    "Don't leave me 💘",
+    "I need you 😭"
+];
+
+let noIndex = 0;
+function changeNoText() {
+    const btn = document.getElementById("noBtn");
+
+    // change message
+    btn.innerText = noMessages[noIndex];
+    noIndex = (noIndex + 1) % noMessages.length;
+
+    // safe small movement
+    const x = Math.random() * 80 - 40;
+    const y = Math.random() * 60 - 30;
+
+    btn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+/* ❤️ YES button */
+function sayYes() {
+    document.getElementById("box").innerHTML = `
+        <h1>She Said YES!!! 🎉❤️</h1>
+        <p>
+            This is the happiest moment of my life 🥰<br><br>
+            I promise to love you,<br>
+            respect you,<br>
+            and stand by you forever 💞
+        </p>
+        <h2>I Love You 😘</h2>
+    `;
+}
+
+/* 💕 Background floating love symbols */
+const symbols = ["❤️","💖","💘","💕","💗"];
+setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "bg-heart";
+    h.innerHTML = symbols[Math.floor(Math.random()*symbols.length)];
+    h.style.left = Math.random()*100 + "vw";
+    h.style.fontSize = (Math.random()*20 + 16) + "px";
+    h.style.animationDuration = (Math.random()*4 + 5) + "s";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 9000);
+}, 300);
+</script>
+
+</body>
+</html>
